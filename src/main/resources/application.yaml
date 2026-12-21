@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: llm-app
+  datasource:
+    url: jdbc:postgresql://localhost:5432/docdesk
+    username: docdesk
+    password: docdesk
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.1:8b
+      embedding:
+        model: nomic-embed-text
+docdesk:
+  models:
+    cheap: llama3.2
+    strong: llama3.1:8b
