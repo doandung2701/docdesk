@@ -1,6 +1,7 @@
 package com.devcalost.llmapp.api;
 
 import com.devcalost.llmapp.llm.LlmGateway;
+import com.devcalost.llmapp.llm.PromptRegistry;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.PostMapping;

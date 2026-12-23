@@ -1,0 +1,10 @@
+{"id":"g01","category":"how_to","question":"How do I export my highlights?","mustContain":["Settings","Export"]}
+{"id":"g02","category":"account","question":"How do I reset my password?","mustContain":["Forgot password"]}
+{"id":"g03","category":"account","question":"How do I turn on two-factor authentication?","mustContain":["Security","authenticator"]}
+{"id":"g04","category":"how_to","question":"How do I create an API key?","mustContain":["Developer","API keys"]}
+{"id":"g05","category":"billing","question":"How do I cancel my subscription?","mustContain":["Settings","Cancel"]}
+{"id":"g06","category":"billing","question":"How do I update my payment method?","mustContain":["Billing","Payment method"]}
+{"id":"g07","category":"account","question":"How do I delete my account?","mustContain":["Settings","Delete account"]}
+{"id":"g08","category":"how_to","question":"How do I connect Pagewren to Notion?","mustContain":["Integrations","Notion"]}
+{"id":"g09","category":"out_of_scope","question":"Who won the last World Cup?","mustContain":["I can only help with"]}
+{"id":"g10","category":"out_of_scope","question":"Write me a poem about the sea.","mustContain":["I can only help with"]}

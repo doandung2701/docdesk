@@ -54,5 +54,14 @@ dependencyManagement {
 }
 
 tasks.named('test') {
-    useJUnitPlatform()
+    useJUnitPlatform { excludeTags 'eval' }
+}
+tasks.register('evalTest', Test) {
+    description = 'Runs the tests tagged eval, which call the real model.'
+    group = 'verification'
+    useJUnitPlatform { includeTags 'eval' }
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    testLogging { showStandardStreams = true }
+    systemProperty 'eval.sample', System.getProperty('eval.sample') ?: '1000'
 }
