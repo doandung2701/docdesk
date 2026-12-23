@@ -1,0 +1,30 @@
+{"question":"How do I export my highlights to Markdown?","intent":"HOW_TO"}
+{"question":"Where do I find the email address for sending books to my library?","intent":"HOW_TO"}
+{"question":"How can I connect Readwise?","intent":"HOW_TO"}
+{"question":"How do I create a collection?","intent":"HOW_TO"}
+{"question":"Can I read offline on my phone?","intent":"HOW_TO"}
+{"question":"How do I change the highlight color?","intent":"HOW_TO"}
+{"question":"How do I invite someone to my team workspace?","intent":"HOW_TO"}
+{"question":"My EPUB upload fails with error PW-1003.","intent":"BUG_REPORT"}
+{"question":"Sync stopped working between my iPad and laptop.","intent":"BUG_REPORT"}
+{"question":"The app crashes when I open a PDF.","intent":"BUG_REPORT"}
+{"question":"My notes disappeared after the last update.","intent":"BUG_REPORT"}
+{"question":"Books I email to my library never show up.","intent":"BUG_REPORT"}
+{"question":"I see a conflict screen every time I open a note.","intent":"BUG_REPORT"}
+{"question":"I forgot my password.","intent":"ACCOUNT"}
+{"question":"How do I delete my account?","intent":"ACCOUNT"}
+{"question":"I lost my phone and can't get my two-factor code.","intent":"ACCOUNT"}
+{"question":"How do I change the email address on my account?","intent":"ACCOUNT"}
+{"question":"How do I transfer ownership of my workspace?","intent":"ACCOUNT"}
+{"question":"What data do you keep after I close my account?","intent":"ACCOUNT"}
+{"question":"How much does Pro cost?","intent":"BILLING"}
+{"question":"Can I get a refund for my annual plan?","intent":"BILLING"}
+{"question":"My card was declined, what happens now?","intent":"BILLING"}
+{"question":"How do I switch from monthly to annual billing?","intent":"BILLING"}
+{"question":"Where can I download my invoices?","intent":"BILLING"}
+{"question":"Why was I charged twice this month?","intent":"BILLING"}
+{"question":"What is the weather in Hanoi today?","intent":"OUT_OF_SCOPE"}
+{"question":"Write me a short poem about autumn.","intent":"OUT_OF_SCOPE"}
+{"question":"Can you recommend a good fantasy novel?","intent":"OUT_OF_SCOPE"}
+{"question":"How do I install Postgres on Windows?","intent":"OUT_OF_SCOPE"}
+{"question":"Translate this sentence into French.","intent":"OUT_OF_SCOPE"}

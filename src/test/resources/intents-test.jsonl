@@ -1,0 +1,10 @@
+{"question":"How do I export highlights from one book only?","intent":"HOW_TO"}
+{"question":"Can I store offline books on an SD card?","intent":"HOW_TO"}
+{"question":"Import keeps failing with PW-1021.","intent":"BUG_REPORT"}
+{"question":"My highlights are not syncing to my Android phone.","intent":"BUG_REPORT"}
+{"question":"The password reset link says it expired.","intent":"ACCOUNT"}
+{"question":"How do I set up two-factor authentication?","intent":"ACCOUNT"}
+{"question":"Is the Pro price going up?","intent":"BILLING"}
+{"question":"My payment failed three days ago, will I lose my books?","intent":"BILLING"}
+{"question":"Who wrote War and Peace?","intent":"OUT_OF_SCOPE"}
+{"question":"Give me a recipe for pho.","intent":"OUT_OF_SCOPE"}
