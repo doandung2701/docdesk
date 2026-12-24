@@ -1,0 +1,15 @@
+{"question":"How do I export my highlights to Notion?","intent":"HOW_TO","area":"export","needsHuman":false}
+{"question":"Where is the Email to library address?","intent":"HOW_TO","area":"import","needsHuman":false}
+{"question":"How many API requests can I make per minute on Pro?","intent":"HOW_TO","area":"api","needsHuman":false}
+{"question":"Every PDF I upload fails with PW-1003.","intent":"BUG_REPORT","area":"import","needsHuman":false}
+{"question":"My notes are not syncing between my phone and laptop since yesterday.","intent":"BUG_REPORT","area":"sync","needsHuman":false}
+{"question":"The app crashes as soon as I open my library.","intent":"BUG_REPORT","area":"app","needsHuman":true}
+{"question":"I lost my phone and my backup codes, I can't sign in.","intent":"ACCOUNT","area":"security","needsHuman":true}
+{"question":"How do I delete my account and all my data?","intent":"ACCOUNT","area":"account","needsHuman":false}
+{"question":"The password reset link does not work.","intent":"ACCOUNT","area":"password","needsHuman":false}
+{"question":"I was charged twice for my annual plan, please refund one.","intent":"BILLING","area":"billing","needsHuman":true}
+{"question":"How much is Pro per month now?","intent":"BILLING","area":"billing","needsHuman":false}
+{"question":"My card failed, will I lose my highlights?","intent":"BILLING","area":"billing","needsHuman":false}
+{"question":"Can you summarise this news article for me?","intent":"OUT_OF_SCOPE","area":"none","needsHuman":false}
+{"question":"What's a good laptop for programming?","intent":"OUT_OF_SCOPE","area":"none","needsHuman":false}
+{"question":"How do I write a SQL join in Postgres?","intent":"OUT_OF_SCOPE","area":"none","needsHuman":false}

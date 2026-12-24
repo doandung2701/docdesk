@@ -1,0 +1,29 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "type" : "object",
+  "properties" : {
+    "area" : {
+      "type" : "string"
+    },
+    "confidence" : {
+      "type" : "number",
+      "format" : "double"
+    },
+    "intent" : {
+      "type" : "string",
+      "enum" : [ "HOW_TO", "BUG_REPORT", "ACCOUNT", "BILLING", "OUT_OF_SCOPE" ]
+    },
+    "needsHuman" : {
+      "type" : "boolean"
+    },
+    "summary" : {
+      "type" : "string"
+    },
+    "urgency" : {
+      "type" : "integer",
+      "format" : "int32"
+    }
+  },
+  "required" : [ "area", "confidence", "intent", "needsHuman", "summary", "urgency" ],
+  "additionalProperties" : false
+}
