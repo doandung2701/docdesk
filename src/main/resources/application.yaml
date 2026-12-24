@@ -15,6 +15,13 @@ spring:
         model: llama3.1:8b
       embedding:
         model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        initialize-schema: false
+
 docdesk:
   models:
     cheap: llama3.2

@@ -32,6 +32,7 @@ dependencies {
     implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
     implementation 'org.springframework.ai:spring-ai-starter-model-anthropic'
     implementation 'org.springframework.ai:spring-ai-vector-store'
+    implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
     developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
     runtimeOnly 'org.postgresql:postgresql'
     developmentOnly 'org.springframework.ai:spring-ai-spring-boot-docker-compose'
@@ -57,6 +58,8 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform { excludeTags 'eval' }
+    // Unit tests use their own database, so they never touch the docs you ingested.
+    systemProperty 'spring.datasource.url', 'jdbc:postgresql://localhost:5432/docdesk_test'
 }
 tasks.register('evalTest', Test) {
     description = 'Runs the tests tagged eval, which call the real model.'

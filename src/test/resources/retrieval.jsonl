@@ -1,0 +1,20 @@
+{"query":"how do I export highlights to markdown","expected":"export-highlights.md"}
+{"query":"forgot my password and the link expired","expected":"reset-password.md"}
+{"query":"set up an authenticator app","expected":"two-factor-authentication.md"}
+{"query":"my card was declined","expected":"payment-failed-past-due.md"}
+{"query":"can I get my money back for the yearly plan","expected":"refunds-and-cancellation.md"}
+{"query":"how much does Pro cost per month","expected":"plans-and-pricing.md"}
+{"query":"send a book to my library by email","expected":"import-books.md"}
+{"query":"upload fails with error PW-1003","expected":"troubleshooting-import-errors.md"}
+{"query":"notes not syncing between phone and laptop","expected":"troubleshooting-sync.md"}
+{"query":"read books without internet","expected":"sync-and-devices.md"}
+{"query":"connect my Notion workspace","expected":"integrations.md"}
+{"query":"too many requests 429 from the API","expected":"api-rate-limits.md"}
+{"query":"create an API key with read scope","expected":"api-overview.md"}
+{"query":"invite a colleague to my team","expected":"team-workspaces.md"}
+{"query":"close my account permanently","expected":"delete-account.md"}
+{"query":"how long do you keep my data","expected":"privacy-and-data-retention.md"}
+{"query":"what changed in the app this year","expected":"release-notes-2026.md"}
+{"query":"tag and colour my highlights","expected":"highlights-and-notes.md"}
+{"query":"how to make a backup with pg_dump","expected":"pg-backup-dump.md"}
+{"query":"create a unique index in postgres","expected":"pg-indexes-unique.md"}
