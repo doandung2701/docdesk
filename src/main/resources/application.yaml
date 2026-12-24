@@ -19,3 +19,6 @@ docdesk:
   models:
     cheap: llama3.2
     strong: llama3.1:8b
+
+server:
+  port: 9090
