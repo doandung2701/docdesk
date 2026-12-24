@@ -1,0 +1,20 @@
+{"id":"r01","question":"How much does Pro cost per month?","expectedSource":"plans-and-pricing.md","mustContain":["$6"]}
+{"id":"r02","question":"What is the largest book file I can upload on the Free plan?","expectedSource":"import-books.md","mustContain":["25 MB"]}
+{"id":"r03","question":"What does error PW-1042 mean?","expectedSource":"troubleshooting-import-errors.md","mustContain":["damaged"]}
+{"id":"r04","question":"How many devices can I use on the Free plan?","expectedSource":"sync-and-devices.md","mustContain":["2"]}
+{"id":"r05","question":"Can I read books offline in the web app?","expectedSource":"sync-and-devices.md","mustContain":["web"]}
+{"id":"r06","question":"My sync shows PW-2007. What is wrong?","expectedSource":"troubleshooting-sync.md","mustContain":["time"]}
+{"id":"r07","question":"Do you use my highlights to train AI models?","expectedSource":"privacy-and-data-retention.md","mustContain":["not"]}
+{"id":"r08","question":"How long do you keep sync logs?","expectedSource":"privacy-and-data-retention.md","mustContain":["14 days"]}
+{"id":"r09","question":"What is the API rate limit per minute on Pro?","expectedSource":"api-rate-limits.md","mustContain":["120"]}
+{"id":"r10","question":"What happens when I go over the daily API limit?","expectedSource":"api-rate-limits.md","mustContain":["429"]}
+{"id":"r11","question":"How long is a Team invitation valid?","expectedSource":"team-workspaces.md","mustContain":["7 days"]}
+{"id":"r12","question":"Which single sign-on providers can a Team use?","expectedSource":"team-workspaces.md","mustContain":["Okta"]}
+{"id":"r13","question":"How many highlight colors are there?","expectedSource":"highlights-and-notes.md","mustContain":["5"]}
+{"id":"r14","question":"How long can a note be?","expectedSource":"highlights-and-notes.md","mustContain":["2,000"]}
+{"id":"r15","question":"Can I import a MOBI file?","expectedSource":"import-books.md","mustContain":["EPUB"]}
+{"id":"r16","question":"How often are books imported from my Google Drive folder?","expectedSource":"import-books.md","mustContain":["15 minutes"]}
+{"id":"r17","question":"I bought Pro in the iPhone app. Who refunds me?","expectedSource":"billing-faq.md","mustContain":["Apple"]}
+{"id":"r18","question":"Can I pay with PayPal?","expectedSource":"billing-faq.md","mustContain":["PayPal"]}
+{"id":"r19","question":"How long is the email confirmation link valid?","expectedSource":"getting-started.md","mustContain":["24 hours"]}
+{"id":"r20","question":"Does Pagewren sync with my Kindle?","expectedSource":"","mustContain":["don't know"]}

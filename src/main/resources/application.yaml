@@ -26,6 +26,11 @@ docdesk:
   models:
     cheap: llama3.2
     strong: llama3.1:8b
+  retrieval:
+    top-k: 6
+  ingest:
+    scheduled: false
+    cron: "0 0 3 * * *"
 
 server:
   port: 9090

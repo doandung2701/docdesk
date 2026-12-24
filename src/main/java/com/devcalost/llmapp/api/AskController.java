@@ -1,9 +1,10 @@
 package com.devcalost.llmapp.api;
 
-import com.devcalost.llmapp.llm.LlmGateway;
-import com.devcalost.llmapp.llm.PromptRegistry;
+import com.devcalost.llmapp.rag.AskResponse;
+import com.devcalost.llmapp.rag.AskService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,17 +12,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
-public class AskController {
-  record AskRequest(@NotBlank String question, Double temperature) {}
+class AskController {
 
-  private final LlmGateway llm;
-  public AskController(LlmGateway llm) {
-    this.llm = llm;
+  record AskRequest(@NotBlank String conversationId, @NotBlank @Size(max = 2000) String question) {}
+
+  private final AskService ask;
+
+  AskController(AskService ask) {
+    this.ask = ask;
   }
+
   @PostMapping("/ask")
-  LlmGateway.LlmResult ask(@Valid @RequestBody AskRequest askRequest) {
-    double t = askRequest.temperature() == null ? 0.0 : askRequest.temperature();
-    return llm.complete("raw-v0", "You are a helpful assistant. Answer in at most 5 sentences.",
-        askRequest.question(), t);
+  AskResponse ask(@Valid @RequestBody AskRequest req) {
+    return ask.ask(req.conversationId(), req.question());
   }
 }
