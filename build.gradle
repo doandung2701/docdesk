@@ -35,6 +35,7 @@ dependencies {
     implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
     implementation 'org.springframework.ai:spring-ai-starter-model-session-jdbc'
     implementation 'org.springframework.ai:spring-ai-rag'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
     runtimeOnly 'org.postgresql:postgresql'
     developmentOnly 'org.springframework.ai:spring-ai-spring-boot-docker-compose'
@@ -62,6 +63,8 @@ tasks.named('test') {
     useJUnitPlatform { excludeTags 'eval' }
     // Unit tests use their own database, so they never touch the docs you ingested.
     systemProperty 'spring.datasource.url', 'jdbc:postgresql://localhost:5432/docdesk_test'
+    // ...and their own Redis database (number 1), so flushing it in tests leaves your dev cache alone.
+    systemProperty 'spring.data.redis.database', '1'
 }
 tasks.register('evalTest', Test) {
     description = 'Runs the tests tagged eval, which call the real model.'

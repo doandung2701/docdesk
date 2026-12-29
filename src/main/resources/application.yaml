@@ -5,6 +5,10 @@ spring:
     url: jdbc:postgresql://localhost:5432/docdesk
     username: docdesk
     password: docdesk
+  data:
+    redis:
+      host: localhost
+      port: 6379
   ai:
     model:
       chat: ollama
@@ -37,3 +41,10 @@ docdesk:
   ingest:
     scheduled: false
     cron: "0 0 3 * * *"
+  cache:
+    ttl: 24h
+    semantic-distance: 0.08
+  limits:
+    requests-per-minute: 20
+  budget:
+    daily-tokens: 200000
