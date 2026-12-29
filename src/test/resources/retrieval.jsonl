@@ -18,3 +18,7 @@
 {"query":"tag and colour my highlights","expected":"highlights-and-notes.md"}
 {"query":"how to make a backup with pg_dump","expected":"pg-backup-dump.md"}
 {"query":"create a unique index in postgres","expected":"pg-indexes-unique.md"}
+{"query":"PW-1042","expected":"troubleshooting-import-errors.md"}
+{"query":"PW-2015 conflicting edits","expected":"troubleshooting-sync.md"}
+{"query":"SAML single sign-on Okta","expected":"team-workspaces.md"}
+{"query":"X-RateLimit-Remaining header","expected":"api-rate-limits.md"}

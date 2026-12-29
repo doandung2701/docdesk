@@ -28,9 +28,7 @@ docdesk:
     strong: llama3.1:8b
   retrieval:
     top-k: 6
+    mode: hybrid
   ingest:
     scheduled: false
     cron: "0 0 3 * * *"
-
-server:
-  port: 9090
