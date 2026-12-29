@@ -21,6 +21,11 @@ spring:
         distance-type: COSINE_DISTANCE
         dimensions: 768
         initialize-schema: false
+    tools:
+      limits:
+        max-calls-per-tool-default: 3
+        max-total-tool-calls: 6
+        on-limit-exceeded: return-error-response
 
 docdesk:
   models:
