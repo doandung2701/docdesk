@@ -1,0 +1,82 @@
+#name: ci
+#
+#on:
+#  push:
+#    branches: [main]
+#  pull_request:
+#  workflow_dispatch:
+#
+#jobs:
+#  test:
+#    runs-on: ubuntu-latest
+#    services:
+#      postgres:
+#        image: pgvector/pgvector:pg17
+#        env:
+#          POSTGRES_DB: docdesk
+#          POSTGRES_USER: docdesk
+#          POSTGRES_PASSWORD: docdesk
+#        ports: ["5432:5432"]
+#        options: >-
+#          --health-cmd "pg_isready -U docdesk"
+#          --health-interval 5s --health-timeout 5s --health-retries 20
+#      redis:
+#        image: redis:7-alpine
+#        ports: ["6379:6379"]
+#    steps:
+#      - uses: actions/checkout@v4
+#      - uses: actions/setup-java@v4
+#        with:
+#          distribution: temurin
+#          java-version: "21"
+#      - uses: gradle/actions/setup-gradle@v4
+#      - name: Create the test database
+#        run: PGPASSWORD=docdesk psql -h localhost -U docdesk -d docdesk -c "CREATE DATABASE docdesk_test"
+#      - name: Unit tests
+#        run: ./gradlew test
+#
+#  eval:
+#    # Calls Claude, so it runs only when you start it from the Actions tab.
+#    if: github.event_name == 'workflow_dispatch'
+#    needs: test
+#    runs-on: ubuntu-latest
+#    services:
+#      postgres:
+#        image: pgvector/pgvector:pg17
+#        env:
+#          POSTGRES_DB: docdesk
+#          POSTGRES_USER: docdesk
+#          POSTGRES_PASSWORD: docdesk
+#        ports: ["5432:5432"]
+#        options: >-
+#          --health-cmd "pg_isready -U docdesk"
+#          --health-interval 5s --health-timeout 5s --health-retries 20
+#      redis:
+#        image: redis:7-alpine
+#        ports: ["6379:6379"]
+#      ollama:
+#        image: ollama/ollama
+#        ports: ["11434:11434"]
+#    steps:
+#      - uses: actions/checkout@v4
+#      - uses: actions/setup-java@v4
+#        with:
+#          distribution: temurin
+#          java-version: "21"
+#      - uses: gradle/actions/setup-gradle@v4
+#      - name: Pull the embedding model
+#        run: curl -s http://localhost:11434/api/pull -d '{"model":"nomic-embed-text","stream":false}'
+#      - name: Ingest the corpus
+#        env:
+#          SPRING_PROFILES_ACTIVE: ingest
+#        run: ./gradlew bootRun
+#      - name: Evals with Claude
+#        env:
+#          SPRING_PROFILES_ACTIVE: anthropic
+#          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+#        run: ./gradlew evalTest --tests '*RagJudgeTest' -Deval.sample=20
+#      - uses: actions/upload-artifact@v4
+#        if: always()
+#        with:
+#          name: eval-report
+#          path: build/eval/
