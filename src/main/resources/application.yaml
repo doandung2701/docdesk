@@ -1,6 +1,9 @@
 spring:
   application:
     name: llm-app
+  threads:
+    virtual:
+      enabled: true
   datasource:
     url: jdbc:postgresql://localhost:5432/docdesk
     username: docdesk
@@ -31,6 +34,16 @@ spring:
         max-total-tool-calls: 6
         on-limit-exceeded: return-error-response
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
 docdesk:
   models:
     cheap: llama3.2
@@ -50,4 +63,7 @@ docdesk:
     daily-tokens: 200000
   pii:
     # Set to http://localhost:5002 after `docker compose up -d presidio`. Empty means regular expressions only.
-    presidio-url: "http://localhost:5002"
+    presidio-url: ""
+  security:
+    # "key:userId" pairs, comma separated. Empty means no key is needed (local development only).
+    api-keys: ""

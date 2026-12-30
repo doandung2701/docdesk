@@ -25,6 +25,11 @@ public class SemanticCache {
   }
 
   public Optional<AskResponse> get(String question) {
+    return get(question, maxDistance);
+  }
+
+  /** Step 12 uses a looser distance when the model is down: a near answer beats no answer. */
+  public Optional<AskResponse> get(String question, double maxDistance) {
     String vector = toLiteral(embeddings.embed(question));
     return jdbc.sql("""
                         SELECT answer_json, embedding <=> CAST(:v AS vector) AS distance

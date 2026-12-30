@@ -1,0 +1,83 @@
+# Production stack for one VPS. Run from the project root:
+#   docker compose -f infra/compose.prod.yaml --env-file infra/.env up -d --build
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: anthropic
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/docdesk
+      SPRING_DATASOURCE_USERNAME: docdesk
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DOCDESK_SECURITY_API_KEYS: ${DOCDESK_API_KEYS}
+      DOCDESK_PII_PRESIDIO_URL: http://presidio:3000
+      DOCDESK_BUDGET_DAILY_TOKENS: ${DAILY_TOKENS:-200000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      ollama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/8080'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    mem_limit: 1g
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: docdesk
+      POSTGRES_USER: docdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+
+  ollama:
+    # Only for embeddings (nomic-embed-text). Answers come from Claude.
+    image: ollama/ollama
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    mem_limit: 1g
+
+  presidio:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    restart: unless-stopped
+    mem_limit: 1g
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - app
+
+volumes:
+  pgdata: {}
+  ollama: {}
+  caddy_data: {}

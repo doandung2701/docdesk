@@ -7,12 +7,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.Order;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** A fixed one-minute window per user (or per IP address) on every /api call. */
+/** A fixed one-minute window per user (or per IP address) on every /api call. Runs after ApiKeyFilter (step 12). */
 @Component
+@Order(2)
 public class RateLimitFilter extends OncePerRequestFilter {
 
   private final StringRedisTemplate redis;

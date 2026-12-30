@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DocDesk</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+        #log p { white-space: pre-wrap; }
+        .q { font-weight: 600; margin-top: 1.5rem; }
+        form { display: flex; gap: .5rem; margin-top: 1rem; }
+        input[name=question] { flex: 1; padding: .5rem; }
+        button { padding: .5rem 1rem; }
+        .fb button { padding: .1rem .5rem; margin-right: .3rem; }
+    </style>
+</head>
+<body>
+<h1>DocDesk</h1>
+<p>Ask about Pagewren. <label>API key <input id="key" size="16" placeholder="only in production"></label></p>
+<div id="log"></div>
+<form id="ask">
+    <input name="question" placeholder="How do I export my highlights?" autocomplete="off" required>
+    <button>Ask</button>
+</form>
+<script>
+    const conversationId = crypto.randomUUID();
+    const log = document.getElementById('log');
+
+    function headers() {
+      const h = { 'Content-Type': 'application/json' };
+      const key = document.getElementById('key').value.trim();
+      if (key) h['X-Api-Key'] = key;
+      return h;
+    }
+
+    document.getElementById('ask').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = e.target.question;
+      const question = input.value;
+      input.value = '';
+      log.insertAdjacentHTML('beforeend', '<p class="q"></p><p class="a"></p>');
+      log.lastElementChild.previousElementSibling.textContent = question;
+      const out = log.lastElementChild;
+
+      const res = await fetch('/api/ask/stream', {
+        method: 'POST', headers: headers(), body: JSON.stringify({ conversationId, question })
+      });
+      if (!res.ok) { out.textContent = 'Error ' + res.status; return; }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split('\n\n');
+        buffer = events.pop();
+        for (const ev of events) {
+          // One event can hold several data lines when the token contains a line break.
+          const data = ev.split('\n').filter(l => l.startsWith('data:'))
+            .map(l => l.startsWith('data: ') ? l.slice(6) : l.slice(5));
+          out.textContent += data.join('\n');
+        }
+      }
+      addFeedback(out, question, out.textContent);
+    });
+
+    function addFeedback(after, question, answer) {
+      const div = document.createElement('div');
+      div.className = 'fb';
+      for (const [label, rating] of [['👍', 1], ['👎', -1]]) {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.onclick = async () => {
+          await fetch('/api/feedback', { method: 'POST', headers: headers(),
+            body: JSON.stringify({ conversationId, question, answer, rating }) });
+          div.textContent = 'Thanks for the feedback.';
+        };
+        div.appendChild(b);
+      }
+      after.after(div);
+    }
+</script>
+</body>
+</html>
