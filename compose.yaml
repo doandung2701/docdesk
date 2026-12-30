@@ -14,5 +14,9 @@ services:
     image: redis:7-alpine
     ports:
       - "6379:6379"
+  presidio:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    ports:
+      - "5002:3000"
 volumes:
   pgdata: {}

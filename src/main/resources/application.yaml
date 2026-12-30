@@ -48,3 +48,6 @@ docdesk:
     requests-per-minute: 20
   budget:
     daily-tokens: 200000
+  pii:
+    # Set to http://localhost:5002 after `docker compose up -d presidio`. Empty means regular expressions only.
+    presidio-url: "http://localhost:5002"
